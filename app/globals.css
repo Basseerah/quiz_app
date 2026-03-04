@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 2, 8, 23;
+    --background-end-rgb: 5, 14, 31;
+    --navy: #020817;
+    --cyan: #00f5ff;
+    --purple: #bf5fff;
+    --pink: #ff2d87;
+    --glass: rgba(255, 255, 255, 0.04);
+}
+
+body {
+    color: rgb(var(--foreground-rgb));
+    background: linear-gradient(to bottom, rgb(var(--background-start-rgb)), rgb(var(--background-end-rgb)));
+    min-height: 100vh;
+}
+
+@layer components {
+    .glass-card {
+        @apply bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl transition-all duration-300;
+    }
+}
