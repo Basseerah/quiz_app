@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.env
+
+# Tooling/Debug
+full_models.json
+scan_results.txt
+models_out.txt
+full_models.json
+full_scan.txt
+test_models_final.py
+quick_test.py
+scan_models.py
+
+# OS
+.DS_Store
+Thumbs.db
