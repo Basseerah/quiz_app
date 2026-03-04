@@ -9,20 +9,21 @@ export default function HomeRedirect() {
 
     useEffect(() => {
         if (!isLoading) {
-            router.replace(isAuthenticated ? '/dashboard' : '/auth/login');
+            if (isAuthenticated) {
+                router.replace('/dashboard');
+            } else {
+                router.replace('/auth/login');
+            }
         }
-    }, [isAuthenticated, isLoading, router]);
+    }, [isLoading, isAuthenticated, router]);
 
     return (
-        <div className="min-h-screen flex items-center justify-center animate-fade-in">
-            <div className="flex flex-col items-center gap-4">
-                <div className="w-14 h-14 rounded-2xl flex items-center justify-center animate-float"
-                    style={{ background: 'linear-gradient(135deg, #00c4cc, #7c3aed)', boxShadow: '0 0 40px rgba(0, 196, 204, 0.4)' }}>🧠</div>
-                <div className="text-center">
-                    <p className="font-sora font-bold text-lg text-white">NeuralLearn</p>
-                    <p className="text-slate-400 text-xs mt-1">Authenticating session...</p>
-                </div>
-            </div>
+        <div className="flex flex-col items-center justify-center min-h-screen">
+            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-400 to-purple-600 animate-spin" />
+            <h1 className="mt-8 font-sora font-bold text-2xl text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400 animate-pulse">
+                NeuralLearn
+            </h1>
+            <p className="mt-2 text-slate-500 text-sm">Aligning your universe...</p>
         </div>
     );
 }

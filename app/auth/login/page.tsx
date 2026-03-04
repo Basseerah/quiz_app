@@ -4,51 +4,87 @@ import Link from 'next/link';
 import { useAuth } from '@/contexts/AuthContext';
 
 export default function LoginPage() {
-    const { login } = useAuth();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
-    const [isLoading, setIsLoading] = useState(false);
+    const [loading, setLoading] = useState(false);
+    const { login } = useAuth();
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        setIsLoading(true);
         setError('');
+        setLoading(true);
+
         try {
             const res = await fetch('/api/auth/login', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email, password })
+                body: JSON.stringify({ email, password }),
             });
             const data = await res.json();
-            if (res.ok) login(data.user, data.token);
-            else setError(data.error);
-        } catch (err) { setError('Network error'); } finally { setIsLoading(false); }
+
+            if (!res.ok) {
+                setError(data.error || 'Failed to login');
+                setLoading(false);
+                return;
+            }
+
+            login(data.user, data.token);
+        } catch (err) {
+            setError('Something went wrong. Please try again.');
+            setLoading(false);
+        }
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center p-4">
-            <div className="w-full max-w-md glass-card p-10 glow-border-cyan animate-fade-in">
+        <div className="flex min-h-screen bg-navy-950 items-center justify-center p-6">
+            <div className="glass-card w-full max-w-md p-8 sm:p-10 border-white/10 shadow-2xl relative">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-400/5 blur-[80px]" />
                 <div className="text-center mb-10">
-                    <div className="w-16 h-16 rounded-2xl bg-gradient-cyan-purple mx-auto flex items-center justify-center mb-4 text-3xl">🧠</div>
-                    <h1 className="font-sora font-bold text-3xl text-white">NeuralLearn</h1>
-                    <p className="text-slate-400 mt-2 text-sm">Enter the AI Knowledge Base</p>
+                    <h1 className="font-sora font-bold text-3xl text-white">Welcome Back</h1>
+                    <p className="text-slate-400 text-sm mt-2">Resume your cognitive journey</p>
                 </div>
-                <form onSubmit={handleSubmit} className="space-y-4">
-                    <div className="space-y-1.5">
-                        <label className="text-xs font-semibold text-slate-400 ml-1 uppercase">Email Address</label>
-                        <input type="email" value={email} onChange={e => setEmail(e.target.value)} required placeholder="user@neural.com" className="w-full p-4 bg-white/5 border border-white/10 rounded-2xl focus:border-cyan-400 text-white outline-none" />
+
+                <form onSubmit={handleSubmit} className="space-y-6">
+                    <div>
+                        <label className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1.5 block">Nexus Email</label>
+                        <input
+                            type="email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            className="w-full h-12 bg-white/[0.03] border border-white/5 rounded-xl px-4 text-white text-sm focus:outline-none focus:border-cyan-400/40 transition-all duration-300"
+                            placeholder="user@neurallearn.ai"
+                            required
+                        />
                     </div>
-                    <div className="space-y-1.5">
-                        <label className="text-xs font-semibold text-slate-400 ml-1 uppercase">Password Access</label>
-                        <input type="password" value={password} onChange={e => setPassword(e.target.value)} required placeholder="••••••••" className="w-full p-4 bg-white/5 border border-white/10 rounded-2xl focus:border-cyan-400 text-white outline-none" />
+                    <div>
+                        <label className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1.5 block">Key Phrase</label>
+                        <input
+                            type="password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            className="w-full h-12 bg-white/[0.03] border border-white/5 rounded-xl px-4 text-white text-sm focus:outline-none focus:border-cyan-400/40 transition-all duration-300"
+                            placeholder="••••••••"
+                            required
+                        />
                     </div>
-                    {error && <p className="text-red-400 text-xs text-center font-medium bg-red-400/10 p-2 rounded-xl border border-red-400/20">{error}</p>}
-                    <button type="submit" disabled={isLoading} className="w-full py-4 rounded-2xl bg-gradient-cyan-purple font-bold text-[#020817] shadow-[0_0_20px_#00f5ff] hover:scale-[1.01] transition-all">
-                        {isLoading ? 'Decrypting...' : 'Authenticate'}
+
+                    {error && (
+                        <p className="text-xs text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-4 py-3">{error}</p>
+                    )}
+
+                    <button
+                        type="submit"
+                        disabled={loading}
+                        className="w-full h-14 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-cyan-400/40 text-white font-sora font-bold text-sm rounded-2xl flex items-center justify-center gap-3 transition-all duration-500 shadow-lg shadow-black/20"
+                    >
+                        {loading ? 'Decrypting Access...' : 'Authenticate'}
                     </button>
                 </form>
-                <p className="text-center text-slate-500 mt-8 text-sm">New researcher? <Link href="/auth/register" className="text-cyan-400 font-bold hover:underline">Register Level 1 Account</Link></p>
+
+                <p className="text-center text-xs text-slate-500 mt-8">
+                    Don't have a nexus profile? <Link href="/auth/register" className="text-cyan-400 hover:underline">Establish One</Link>
+                </p>
             </div>
         </div>
     );

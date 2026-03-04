@@ -24,17 +24,26 @@ export default function QuizPlayPage() {
 
     return (
         <div className="space-y-6">
-            <div className="flex items-center gap-4 mb-6 text-white">
-                <button onClick={() => router.back()} className="p-2 rounded-xl bg-white/5 border border-white/10 text-slate-400 hover:text-white transition-colors">← Back</button>
+            <div className="flex items-center gap-4 mb-6">
+                <button
+                    onClick={() => router.back()}
+                    className="p-2 rounded-xl bg-white/5 border border-white/10 text-slate-400 hover:text-white transition-colors"
+                >
+                    ← Back
+                </button>
                 <div>
-                    <h1 className="font-sora font-bold text-2xl capitalize">{quizData.topic}</h1>
+                    <h1 className="font-sora font-bold text-2xl text-white capitalize">{quizData.topic}</h1>
                     <p className="text-xs text-slate-400">Knowledge Assessment Mode</p>
                 </div>
             </div>
+
             <QuizPlayer
                 topic={quizData.topic}
+                difficulty={quizData.difficulty}
                 questions={quizData.questions}
-                onComplete={() => { sessionStorage.removeItem('current_quiz'); }}
+                onComplete={() => {
+                    sessionStorage.removeItem('current_quiz');
+                }}
             />
         </div>
     );

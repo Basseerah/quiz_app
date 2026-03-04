@@ -1,59 +1,57 @@
-# NeuralLearn – AI Learning Universe 🧠
+# 🧠 NeuralLearn – AI Learning Universe
 
-> **Production-ready AI-powered Quiz Generator SaaS** with a futuristic dark dashboard UI
+NeuralLearn is a premium, AI-powered SaaS platform designed to transform static knowledge into interactive cognitive challenges. By synthesizing real-world data from Wikipedia and leveraging Google's Gemini 1.5-Flash, NeuralLearn creates personalized learning paths for any topic in the known universe.
 
-[![Next.js](https://img.shields.io/badge/Next.js-14-black)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)](https://typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3-38bdf8)](https://tailwindcss.com/)
-[![SQLite](https://img.shields.io/badge/SQLite-3-003b57)](https://sqlite.org/)
+## ✨ Premium Features
 
----
+- **🚀 AI Synthesis Engine**: Generates targeted quizzes on any topic using Google Gemini and Wikipedia integration.
+- **📊 Neural Dashboard**: Interactive "Synthesized Growth" area charts tracking your cognitive evolution from session one.
+- **🏅 Milestone System**: Dynamic badge system (Genesis, Scholar, Apex, etc.) earned through performance.
+- **🗺️ Skill Map**: Detailed mastery breakdown per topic, visualizing your progress through complex disciplines.
+- **💎 Glassmorphism UI**: A stunning, high-performance interface with neon gradients and smooth animations.
 
-## ✨ Features
+## 🛠️ Technology Stack
 
-- 🤖 **AI Quiz Generation** — Gemini AI generates questions from any topic
-- 📚 **Wikipedia Integration** — Fetches real content from Wikipedia's public API
-- 🔐 **JWT Authentication** — Secure login/register with bcrypt password hashing
-- 📊 **Progress Tracking** — Skill map, accuracy stats, quiz history
-- 🎯 **Interactive Quiz** — Timer, progress bar, instant feedback
-- 💎 **Premium Dark UI** — Glassmorphism, neon cyan/purple, smooth animations
+- **Framework**: Next.js 14 (App Router)
+- **Styling**: Tailwind CSS + Custom CSS Variables
+- **AI**: Google Generative AI (Gemini 1.5-Flash)
+- **Database**: SQLite (better-sqlite3) for ultra-fast local state
+- **Auth**: JWT-based secure sessions with CSRF protection
 
----
+## 🚀 Getting Started
 
-## 🚀 Quick Setup
+### 1. Prerequisites
+- Node.js 18+ 
+- NPM or PNPM
 
-### 1. Install dependencies
+### 2. Environment Setup
+Create a `.env.local` file in the root:
+```env
+GEMINI_API_KEY=your_google_ai_key_here
+JWT_SECRET=your_secure_random_string_here
+```
+*(Note: System includes a rule-based fallback if Gemini API is not configured)*
+
+### 3. Installation
 ```bash
 npm install
 ```
 
-### 2. Configure environment
-Edit `.env.local`:
-```env
-JWT_SECRET=your_long_random_secret_here
-GEMINI_API_KEY=your_gemini_api_key_here    # Get free: https://aistudio.google.com/
-```
-
-### 3. Run development server
+### 4. Launch the Nexus
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) 🎉
+Visit [http://localhost:3000](http://localhost:3000)
+
+## 📁 Project Structure
+
+- `/app`: Next.js 14 core routes and API endpoints.
+- `/components`: Premium UI components (QuizGenerator, StatCards, Charts).
+- `/lib`: Database and Auth utility functions.
+- `/services`: AI and Third-party API integrations (Wikipedia, Gemini).
+- `/contexts`: Global React state management.
 
 ---
 
-## 🗄️ Database Schema
-
-Included tables for **users**, **quizzes**, and **quiz_questions** with relational integrity and streak tracking logic.
-
----
-
-## 📁 Historical Project Core
-The following legacy folders are preserved in the root for compatibility:
-- `backend/`: Legacy Python logic.
-- `frontend/`: Original UI research files.
-
----
-
-Built with ❤️ for a high-end portfolio.
+*Engineered with focus by the NeuralLearn team.*

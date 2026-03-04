@@ -1,27 +1,64 @@
 /**
- * Wikipedia Service
- * Fetches and cleans content from the Wikipedia REST API
+ * Wikipedia API Service
+ * Fetches content summary and extracts from Wikipedia
  */
-export async function fetchWikipediaContent(topic: string) {
+
+export interface WikiSummary {
+    title: string;
+    extract: string;
+    url: string;
+    thumbnail?: string;
+}
+
+/**
+ * Fetches a summary of a Wikipedia page
+ */
+export async function fetchWikipediaContent(topic: string): Promise<WikiSummary | null> {
     try {
-        const response = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topic.replace(/ /g, '_'))}`);
+        const encodedTopic = encodeURIComponent(topic);
+        const url = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodedTopic}`;
+
+        const response = await fetch(url, {
+            headers: {
+                'User-Agent': 'NeuralLearn/1.0 (contact: admin@neurallearn.ai)'
+            }
+        });
+
         if (!response.ok) return null;
-        return await response.json();
+
+        const data = await response.json();
+        return {
+            title: data.title,
+            extract: data.extract,
+            url: data.content_urls.desktop.page,
+            thumbnail: data.thumbnail?.source
+        };
     } catch (error) {
-        console.error('Wiki Summary Error:', error);
+        console.error('Wikipedia summary error:', error);
         return null;
     }
 }
 
-export async function fetchWikipediaExtract(topic: string) {
+/**
+ * Fetches the full text extract of a Wikipedia page
+ */
+export async function fetchWikipediaExtract(topic: string): Promise<string | null> {
     try {
-        const response = await fetch(`https://en.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&titles=${encodeURIComponent(topic)}&format=json&origin=*`);
+        const encodedTopic = encodeURIComponent(topic);
+        const url = `https://en.wikipedia.org/w/api.php?action=query&prop=extracts&exlimit=1&titles=${encodedTopic}&explaintext=1&format=json&origin=*`;
+
+        const response = await fetch(url);
+        if (!response.ok) return null;
+
         const data = await response.json();
         const pages = data.query.pages;
         const pageId = Object.keys(pages)[0];
-        return pages[pageId].extract || '';
+
+        if (pageId === "-1") return null;
+
+        return pages[pageId].extract;
     } catch (error) {
-        console.error('Wiki Extract Error:', error);
-        return '';
+        console.error('Wikipedia extract error:', error);
+        return null;
     }
 }
